@@ -1,0 +1,62 @@
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="customer-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="footer-section">
+                        <h5><i class="fas fa-fire me-2"></i>Ayam Geprek Arema</h5>
+                        <p>Menyajikan ayam geprek paling enak dengan sambal khas yang membuat ketagihan!</p>
+                        <div class="social-links">
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-section">
+                        <h6>Jam Operasional</h6>
+                        <ul class="footer-list">
+                            <li><i class="fas fa-clock me-2"></i>Senin - Jumat: 10:00 - 22:00</li>
+                            <li><i class="fas fa-clock me-2"></i>Sabtu - Minggu: 09:00 - 23:00</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-section">
+                        <h6>Hubungi Kami</h6>
+                        <ul class="footer-list">
+                            <li><i class="fas fa-phone me-2"></i>0812-3456-7890</li>
+                            <li><i class="fas fa-map-marker-alt me-2"></i>Jl. Merdeka No. 123, Kota Arema</li>
+                            <li><i class="fas fa-envelope me-2"></i>info@ayamgeprekarema.com</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="text-center">
+                <p class="mb-0">&copy; <%= new Date().getFullYear() %> Rendy Cristian Boen</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function(){
+        document.querySelectorAll('.toast').forEach(function(el){
+          try { new bootstrap.Toast(el, { delay: 4000 }).show(); } catch(e) {}
+        });
+      });
+    </script>
+    
+    <!-- Custom JS -->
+    <script src="/js/confirmations.js"></script>
+    <script src="/js/customer-dashboard.js"></script>
+</body>
+</html>

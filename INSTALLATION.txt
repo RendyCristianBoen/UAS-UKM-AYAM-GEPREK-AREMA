@@ -1,0 +1,23 @@
+Judul: Dependensi yang harus diinstal untuk proyek High-Tech Kuliner
+
+Perangkat lunak sistem:
+- Node.js (disarankan v18 atau lebih baru)
+- MySQL Server (disarankan v8 atau lebih baru)
+
+Dependensi npm (akan terpasang dengan menjalankan `npm install`):
+- axios
+- bcryptjs
+- connect-flash
+- dotenv
+- ejs
+- express
+- express-mysql-session
+- express-session
+- express-validator
+- method-override
+- moment
+- multer
+- mysql2
+
+Dependensi pengembangan (opsional):
+- nodemon

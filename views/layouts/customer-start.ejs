@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Ayam Geprek Arema</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/customer-dashboard.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/customer/order">
+                <div class="brand-logo">
+                    <img src="/images/logo.jpg" alt="Ayam Geprek Arema" class="brand-logo-img me-2">
+                    <span>Ayam Geprek Arema</span>
+                </div>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link <%= page === 'order' ? 'active' : '' %>" href="/customer/order">
+                            <i class="fas fa-utensils me-1"></i>
+                            Menu
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <%= page === 'cart' ? 'active' : '' %>" href="/customer/cart">
+                            <i class="fas fa-shopping-cart me-1"></i>
+                            Keranjang
+                            <span class="badge bg-danger ms-1" style="display: <%= cartCount && cartCount > 0 ? 'inline-block' : 'none' %>"><%= cartCount || 0 %></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <%= page === 'orders' ? 'active' : '' %>" href="/customer/orders">
+                            <i class="fas fa-list me-1"></i>
+                            Pesanan Saya
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <%= page === 'reservations' ? 'active' : '' %>" href="/customer/reservations">
+                            <i class="fas fa-chair me-1"></i>
+                            Reservasi Saya
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar me-2">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="user-info d-none d-lg-block">
+                                <div class="user-name"><%= user.full_name %></div>
+                                <small class="user-role text-muted">Pelanggan</small>
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-custom" aria-labelledby="navbarDropdown">
+                            <li>
+                                <div class="dropdown-header">
+                                    <div class="d-flex align-items-center">
+                                        <div class="user-avatar-lg me-3">
+                                            <i class="fas fa-user-circle fa-2x text-primary"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0"><%= user.full_name %></h6>
+                                            <small class="text-muted"><%= user.username %></small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/customer/profile"><i class="fas fa-user me-2"></i>Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="/customer/orders"><i class="fas fa-history me-2"></i>Riwayat Pesanan</a></li>
+                            <li><a class="dropdown-item" href="/customer/reservations"><i class="fas fa-chair me-2"></i>Riwayat Reservasi</a></li>
+                            <li><a class="dropdown-item" href="/customer/settings"><i class="fas fa-cog me-2"></i>Pengaturan</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="/logout" method="POST" class="d-inline w-100">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <button type="submit" class="dropdown-item text-danger w-100">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Keluar
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+        <% if (Array.isArray(success_msg) && success_msg.length) { success_msg.forEach(function(msg){ %>
+        <div class="toast align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body"><%= msg %></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+        <% }) } %>
+        <% if (Array.isArray(error_msg) && error_msg.length) { error_msg.forEach(function(msg){ %>
+        <div class="toast align-items-center text-bg-danger border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body"><%= msg %></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+        <% }) } %>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="welcome-text">
+                        <h1 class="display-4 fw-bold mb-3">
+                            Selamat Datang, <span class="text-primary"><%= user.full_name %></span>! 👋
+                        </h1>
+                        <p class="lead mb-4">
+                            Nikmati ayam geprek paling enak di kota dengan promo spesial setiap hari!
+                        </p>
+                        <div class="d-flex gap-3">
+                            <a href="/customer/order" class="btn btn-primary btn-lg">
+                                <i class="fas fa-utensils me-2"></i>
+                                Pesan Sekarang
+                            </a>
+                            <a href="/customer/reserve" class="btn btn-warning btn-lg">
+                                <i class="fas fa-chair me-2"></i>
+                                Reservasi Meja
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="hero-image">
+                        <div class="floating-card">
+                            <i class="fas fa-fire fa-3x text-warning"></i>
+                            <h5>Spesial Hari Ini!</h5>
+                            <p>Diskon 10% untuk semua menu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>50+</h3>
+                            <p>Menu Tersedia</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>4.9</h3>
+                            <p>Rating Rata-rata</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>15-30</h3>
+                            <p>Menit Pengiriman</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>1000+</h3>
+                            <p>Pelanggan Puas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <!-- Page Content Goes Here -->
